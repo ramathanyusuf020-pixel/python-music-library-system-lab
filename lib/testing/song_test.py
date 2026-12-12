@@ -50,3 +50,19 @@ class TestSong:
         assert(Song.artist_count["Beyonce"] == 1)
         assert(Song.artist_count["Nirvana"] == 1)
         assert(Song.artist_count["Hall and Oates"] == 2)
+
+    def test_lists_songs_and_keeps_unique_aggregates(self):
+        '''stores readable songs and counts duplicates without duplicate labels.'''
+        first = Song("Library Test One", "Library Test Artist", "Library Test Genre")
+        Song("Library Test Two", "Library Test Artist", "Library Test Genre")
+
+        assert first in Song.songs
+        assert repr(first) == (
+            "Song(name='Library Test One', artist='Library Test Artist', "
+            "genre='Library Test Genre')"
+        )
+        assert Song.genres.count("Library Test Genre") == 1
+        assert Song.artists.count("Library Test Artist") == 1
+        assert Song.genre_count["Library Test Genre"] == 2
+        assert Song.artists_count["Library Test Artist"] == 2
+        assert len(Song.songs) == Song.count
